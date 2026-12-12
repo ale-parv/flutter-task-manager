@@ -178,7 +178,7 @@ class _SettingPageState extends ConsumerState<SettingPage> {
         return theme.when(
           data: (theme) => SizedBox(
             width: theme == ThemeMode.light || theme == ThemeMode.dark
-                ? 80
+                ? 86
                 : 165,
             child: DropDownButtonFormFieldWidget<ThemeMode>(
               value: theme,
