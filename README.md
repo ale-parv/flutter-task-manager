@@ -24,16 +24,42 @@ A task management application built with **Flutter and Dart** that helps users o
 - **SharedPreferences** – Persisting user settings.
 - **flutter_local_notifications** – Local task reminders.
 
+
 ## Architecture
 
-The project follows a repository-based architecture:
+The app follows a repository-based architecture that separates the UI, state management, and data access layers.
 
-- **UI Layer:** Screens and reusable widgets.
-- **State Management:** Riverpod providers and notifiers manage application state.
-- **Repository Layer:** Handles communication between the application and data sources.
-- **Database Layer:** SQLite handles persistent task storage.
+```mermaid
+flowchart TD
+    A["UI Layer<br/>Pages and Widgets"]
+    B["State Management<br/>Riverpod - TaskNotifier"]
+    C["Repository Interface<br/>TaskRepositories"]
+    D["Repository Implementation<br/>TaskDatabaseImplt"]
+    E["Database Helper<br/>TaskDataBase"]
+    F[("SQLite Database")]
 
-This structure helps separate UI, business logic, and data management.
+    A -->|"User actions"| B
+    B -->|"Data operations"| C
+    C --> D
+    D --> E
+    E --> F
+
+    F -.->|"Retrieved data"| E
+    E -.-> D
+    D -.-> C
+    C -.-> B
+    B -.->|"Updated state"| A
+```
+
+### Data Flow
+
+1. **UI Layer:** Displays tasks and receives user interactions.
+2. **State Management:** Riverpod's `TaskNotifier` manages application state and handles task operations.
+3. **Repository Layer:** The `TaskRepositories` interface defines data operations, while `TaskDatabaseImplt` implements them.
+4. **Database Layer:** `TaskDataBase` handles SQLite database operations and persistent task storage.
+
+This separation makes the code easier to maintain and allows the data source implementation to be changed without directly modifying the UI.
+
 ## Getting Started
 
 ### Prerequisites
