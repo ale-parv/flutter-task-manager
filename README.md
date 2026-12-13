@@ -60,6 +60,16 @@ flowchart TD
 
 This separation makes the code easier to maintain and allows the data source implementation to be changed without directly modifying the UI.
 
+## Technical Highlights
+
+- **State Management:** Used Riverpod's `AsyncNotifier` to manage asynchronous task state.
+- **Repository Pattern:** Separated data operations from UI logic using a repository interface and implementation.
+- **Data Persistence:** Used SQLite to store tasks locally, with SharedPreferences for saving the notification preference.
+- **Serialized Database Writes:** Implemented a write queue to prevent overlapping database operations.
+- **Optimistic Updates:** Updated the UI immediately for certain task operations and handled failures by restoring data.
+- **Local Notifications:** Integrated scheduled task reminders using `flutter_local_notifications`.
+- **Theme Management:** Implemented light, dark, and system theme options.
+
 ## Getting Started
 
 ### Prerequisites
